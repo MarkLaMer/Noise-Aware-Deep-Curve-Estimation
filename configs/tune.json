@@ -1,0 +1,68 @@
+{
+  "stage": "tune",
+  "seeds": [
+    1
+  ],
+  "runs": {
+    "base": [],
+    "gtv1": [
+      "--lambda-gtv",
+      "1"
+    ],
+    "gtv3": [
+      "--lambda-gtv",
+      "3"
+    ],
+    "n2n20": [
+      "--lambda-n2n",
+      "20"
+    ],
+    "n2n100": [
+      "--lambda-n2n",
+      "100"
+    ],
+    "gain1e-3": [
+      "--lambda-gain",
+      "0.001"
+    ],
+    "gain1e-2": [
+      "--lambda-gain",
+      "0.01"
+    ],
+    "adaE": [
+      "--adaptive-exp"
+    ],
+    "exp0.5": [
+      "--exp-target",
+      "0.5"
+    ],
+    "gtv10": [
+      "--lambda-gtv",
+      "10"
+    ],
+    "gtv30": [
+      "--lambda-gtv",
+      "30"
+    ],
+    "n2n300": [
+      "--lambda-n2n",
+      "300"
+    ],
+    "gain3e-2": [
+      "--lambda-gain",
+      "0.03"
+    ],
+    "gain1e-1": [
+      "--lambda-gain",
+      "0.1"
+    ],
+    "combo": [
+      "--lambda-gtv",
+      "3",
+      "--lambda-n2n",
+      "100",
+      "--lambda-gain",
+      "0.01"
+    ]
+  }
+}

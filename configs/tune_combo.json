@@ -1,0 +1,9 @@
+{
+  "stage": "tune",
+  "seeds": [1],
+  "runs": {
+    "full_sel":  ["--lambda-gtv", "10", "--lambda-n2n", "300", "--lambda-gain", "0.03"],
+    "full_half": ["--lambda-gtv", "5", "--lambda-n2n", "150", "--lambda-gain", "0.015"],
+    "n2n_gain":  ["--lambda-n2n", "300", "--lambda-gain", "0.03"]
+  }
+}

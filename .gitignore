@@ -10,3 +10,15 @@ outputs/
 __MACOSX/
 .DS_Store
 *.egg-info/
+build/
+dist/
+*.spec
+node_modules/
+build_exe.log
+docs/final/*.aux
+docs/final/*.log
+docs/final/*.out
+docs/final/*.fls
+docs/final/*.fdb_latexmk
+docs/presentation/package-lock.json
+~$*

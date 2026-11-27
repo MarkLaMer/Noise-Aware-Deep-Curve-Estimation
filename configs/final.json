@@ -1,0 +1,42 @@
+{
+  "stage": "final",
+  "seeds": [
+    1,
+    2,
+    3
+  ],
+  "runs": {
+    "gtv": [
+      "--lambda-gtv",
+      "10"
+    ],
+    "n2n": [
+      "--lambda-n2n",
+      "300"
+    ],
+    "gain": [
+      "--lambda-gain",
+      "0.03"
+    ],
+    "exp0.5": [
+      "--exp-target",
+      "0.5"
+    ],
+    "full": [
+      "--lambda-gtv",
+      "3",
+      "--lambda-n2n",
+      "100",
+      "--lambda-gain",
+      "0.01"
+    ],
+    "full_strong": [
+      "--lambda-gtv",
+      "10",
+      "--lambda-n2n",
+      "300",
+      "--lambda-gain",
+      "0.03"
+    ]
+  }
+}

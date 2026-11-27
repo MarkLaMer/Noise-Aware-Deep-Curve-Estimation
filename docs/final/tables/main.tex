@@ -1,0 +1,17 @@
+\begin{tabular}{llccccc}
+\toprule
+\textbf{Method} & \textbf{Training} & \textbf{PSNR}$\uparrow$ & \textbf{SSIM}$\uparrow$ & \textbf{LPIPS}$\downarrow$ & \textbf{Excess noise}$\downarrow$ & \textbf{Bright.} \\
+\midrule
+RetinexNet~\cite{wei2018deep} & paired & 16.77 & 0.462 & 0.417 & -- & -- \\
+EnlightenGAN~\cite{jiang2021enlightengan} & unpaired & 17.61 & 0.653 & 0.372 & -- & -- \\
+RUAS~\cite{liu2021ruas} & zero-ref. & 16.41 & 0.503 & 0.364 & -- & -- \\
+SCI~\cite{ma2022sci} & zero-ref. & 14.78 & 0.525 & 0.366 & -- & -- \\
+Zero-DCE~\cite{guo2020zero} & zero-ref. & 14.86 & 0.562 & 0.372 & -- & -- \\
+\midrule
+Zero-DCE, official checkpoint & zero-ref. & 14.86 & 0.562 & 0.335 & 3.25 & 0.28 \\
+Zero-DCE, ours & zero-ref. & 14.96 {\scriptsize$\pm$0.41} & 0.516 {\scriptsize$\pm$0.003} & 0.417 {\scriptsize$\pm$0.006} & 8.75 {\scriptsize$\pm$0.22} & 0.56 \\
+Exposure-only ($E{=}0.5$) & zero-ref. & 17.68 {\scriptsize$\pm$0.09} & 0.545 {\scriptsize$\pm$0.003} & 0.376 {\scriptsize$\pm$0.003} & 6.28 {\scriptsize$\pm$0.17} & 0.44 \\
+\textbf{NA-DCE} (3, 100, 0.01) & zero-ref. & 18.24 {\scriptsize$\pm$0.13} & 0.562 {\scriptsize$\pm$0.001} & 0.352 {\scriptsize$\pm$0.003} & 4.81 {\scriptsize$\pm$0.13} & 0.44 \\
+\textbf{NA-DCE-S} (10, 300, 0.03) & zero-ref. & 18.14 {\scriptsize$\pm$0.10} & 0.571 {\scriptsize$\pm$0.002} & 0.343 {\scriptsize$\pm$0.003} & 3.77 {\scriptsize$\pm$0.20} & 0.40 \\
+\bottomrule
+\end{tabular}

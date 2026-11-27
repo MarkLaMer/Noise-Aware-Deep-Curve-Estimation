@@ -1,8 +1,15 @@
-torch
-torchvision
-numpy
-pillow
-scikit-image
-matplotlib
-scipy
-tqdm
+# Training and evaluation (Python 3.14; for GPU install the CUDA build of torch, see README)
+torch==2.14.1
+torchvision==0.29.1
+numpy==2.5.4
+pillow==13.0.0
+scikit-image==0.26.0
+scipy==1.18.1
+matplotlib==3.11.2
+tqdm==4.70.1
+lpips==0.1.4
+# ONNX export, desktop app and .exe build
+onnx==1.23.2
+onnxscript==0.7.2
+onnxruntime==1.32.0
+pyinstaller==6.22.3

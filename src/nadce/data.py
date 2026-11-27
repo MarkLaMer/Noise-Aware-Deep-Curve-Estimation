@@ -7,9 +7,22 @@ from PIL import Image
 from torch.utils.data import Dataset
 
 
+VAL_EVERY = 10  # every 10th training image (49 of 485) is held out for hyperparameter tuning
+
+
+def split_paths(root, split="all"):
+    """Sorted PNG paths in root. split: 'all', 'train' (validation images removed) or 'val'."""
+    paths = sorted(glob(os.path.join(root, "*.png")))
+    if split == "train":
+        return [p for i, p in enumerate(paths) if i % VAL_EVERY != 0]
+    if split == "val":
+        return paths[::VAL_EVERY]
+    return paths
+
+
 class LOLLowDataset(Dataset):
-    def __init__(self, root, size=256, limit=None):
-        paths = sorted(glob(os.path.join(root, "*.png")))
+    def __init__(self, root, size=256, limit=None, split="all"):
+        paths = split_paths(root, split)
         if limit is not None:
             paths = paths[:limit]
 

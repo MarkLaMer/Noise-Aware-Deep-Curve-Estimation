@@ -1,0 +1,7 @@
+{
+  "stage": "final",
+  "seeds": [1, 2, 3],
+  "runs": {
+    "pp": ["--arch", "dcepp", "--w-tv", "1600"]
+  }
+}
