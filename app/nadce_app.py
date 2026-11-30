@@ -50,9 +50,14 @@ def clean_dark(x):
     blacks are exactly 0, which no curve can lift. Brightening that by 10-100x gives green/magenta
     speckle and a hard edge around the black area. Blending toward a wide blur there (weight grows
     as the neighbourhood gets darker) keeps lit areas untouched and makes the fall-off to black smooth.
+    Only dark pixels enter the blur (normalised convolution): otherwise a bright subject leaks into the
+    black around it, and the model amplifies that leak into a glowing halo.
     """
-    b = blur(x, max(x.shape[:2]) / 60)
-    level = np.maximum(b.mean(2, keepdims=True), x.mean(2, keepdims=True))  # a lit pixel is never blurred
+    own = x.mean(2, keepdims=True)
+    m = np.clip(1 - own / DARK_T, 0, 1) ** 2  # how much each pixel may contribute to its neighbours' blur
+    sigma = max(x.shape[:2]) / 60
+    b = blur(x * m, sigma) / np.maximum(blur(m, sigma), 1e-6)
+    level = np.maximum(b.mean(2, keepdims=True), own)  # a lit pixel is never blurred
     w = np.sqrt(np.clip(1 - level / DARK_T, 0, 1))
     grey = b.mean(2, keepdims=True)
     b = grey + (1 - w) * (b - grey)  # the darker, the less of the (mostly compression-noise) colour is kept
